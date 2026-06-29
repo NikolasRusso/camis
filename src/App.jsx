@@ -2,6 +2,7 @@ import './index.css';
 import Hero from './components/Hero';
 import ValorantSection from './components/ValorantSection';
 import MusicPlayer from './components/MusicPlayer';
+import SecretLetter from './components/SecretLetter';
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
           <p className="text-xs text-muted">camiss — feito com dedicacao</p>
         </div>
       </footer>
+      <SecretLetter />
     </div>
   );
 }
