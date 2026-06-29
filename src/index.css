@@ -53,16 +53,16 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--red-dark); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--red-accent); }
 
-/* Background texture - Ghostface */
+/* Background texture - Anime & Ghostface Sketch */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url('/ghostface.png');
+  background-image: url('/anime_bg.png');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.12; /* Bem levinho e sutil */
+  opacity: 0.15; /* Bem apagadinho, mas visivel */
   pointer-events: none;
   z-index: 0;
   mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
