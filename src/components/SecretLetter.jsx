@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './SecretLetter.css';
 
 export default function SecretLetter() {
   const [isOpen, setIsOpen] = useState(false);
   const [password, setPassword] = useState('');
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  // 0 = locked, 1 = envelope closed, 2 = envelope opening, 3 = letter reading
+  const [readState, setReadState] = useState(0);
 
   const handleOpen = () => {
     setIsOpen(true);
@@ -13,17 +14,24 @@ export default function SecretLetter() {
   const handleClose = () => {
     setIsOpen(false);
     setPassword('');
-    setIsUnlocked(false);
+    setReadState(0);
   };
 
   const checkPassword = (e) => {
     e.preventDefault();
     if (password.trim() === 'oivocepodemedaroblox') {
-      setIsUnlocked(true);
+      setReadState(1); // Show closed envelope
     } else {
-      // Shake animation on error? Just clear for now
       setPassword('');
     }
+  };
+
+  const openEnvelope = () => {
+    if (readState !== 1) return;
+    setReadState(2); // Start animation
+    setTimeout(() => {
+      setReadState(3); // Show full letter
+    }, 2000); // 2 seconds for the animation to finish
   };
 
   return (
@@ -34,7 +42,7 @@ export default function SecretLetter() {
         <div className="secret-overlay">
           <button className="secret-close" onClick={handleClose}>&times;</button>
           
-          {!isUnlocked ? (
+          {readState === 0 && (
             <form className="secret-password-box fade-in-up" onSubmit={checkPassword}>
               <p style={{ color: 'var(--gray-300)', fontSize: '0.9rem', marginBottom: '8px' }}>
                 Acesso restrito. Qual a senha?
@@ -48,7 +56,23 @@ export default function SecretLetter() {
               />
               <button type="submit" style={{ display: 'none' }}>Entrar</button>
             </form>
-          ) : (
+          )}
+
+          {(readState === 1 || readState === 2) && (
+            <div className={`envelope-wrapper ${readState === 2 ? 'is-opening' : 'pulse-anim'}`} onClick={openEnvelope}>
+              <div className="envelope-back"></div>
+              <div className="envelope-letter-preview">
+                <div className="preview-text"></div>
+                <div className="preview-text short"></div>
+              </div>
+              <div className="envelope-pocket"></div>
+              <div className="envelope-flap"></div>
+              <div className="envelope-seal">♥</div>
+              {readState === 1 && <p className="click-to-open">Clique para abrir</p>}
+            </div>
+          )}
+
+          {readState === 3 && (
             <div className="secret-letter-container">
               <div className="floating-hearts">
                 {Array.from({ length: 15 }).map((_, i) => (
