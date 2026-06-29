@@ -1,0 +1,286 @@
+.valorant-section {}
+
+/* Needs API Key */
+.valorant-needs-key {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+.valorant-needs-key__icon { color: var(--red-accent); flex-shrink: 0; padding-top: 2px; }
+.valorant-needs-key__content { flex: 1; }
+.valorant-needs-key__code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 4px;
+  color: var(--gray-200);
+  margin: 0 2px;
+}
+.valorant-needs-key__steps { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.valorant-needs-key__link { color: var(--red-accent); text-decoration: none; font-weight: 600; }
+.valorant-needs-key__link:hover { text-decoration: underline; }
+
+/* Error */
+.valorant-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  border-color: var(--border-red);
+}
+.valorant-retry {
+  background: var(--red-dark);
+  color: #fff;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 0.8rem;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.valorant-retry:hover { background: var(--red-accent); }
+
+/* Rank Row */
+.valorant-rank-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.valorant-rank-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 28px 32px;
+}
+
+.valorant-rank-loading {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+/* Rank icon */
+.valorant-rank-icon {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(107,0,0,0.5));
+}
+.valorant-rank-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.valorant-rank-placeholder {
+  width: 100%;
+  height: 100%;
+  background: rgba(107,0,0,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red-accent);
+  border: 2px dashed var(--border-red);
+}
+
+/* Rank info */
+.valorant-rank-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.valorant-rank-label-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.valorant-rank-name {
+  font-size: 1.8rem;
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: 0.01em;
+  color: var(--gray-100);
+  line-height: 1;
+}
+.valorant-unranked-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--gray-400);
+}
+.valorant-rr { color: var(--gray-300); }
+.valorant-rr-number { color: var(--gray-100); font-weight: 700; font-size: 1.1rem; }
+
+/* Peak rank */
+.valorant-peak-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.valorant-peak-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 4px rgba(47,179,179,0.4));
+}
+.valorant-peak { color: var(--gray-300); font-size: 0.85rem; }
+.valorant-peak-value { color: #2fb3b3; font-weight: 700; }
+
+/* HS */
+.valorant-hs { color: var(--gray-300); }
+.valorant-hs-value { color: var(--red-accent); font-weight: 700; }
+
+/* Goal */
+.valorant-goal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding-left: 16px;
+}
+.valorant-goal-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(255,70,85,0.5));
+  animation: float 2.5s ease-in-out infinite;
+}
+.valorant-goal-rank {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ff4655;
+  letter-spacing: 0.05em;
+}
+
+/* Journey bar */
+.valorant-journey {
+  padding: 24px 28px;
+  margin-bottom: 8px;
+}
+
+.valorant-journey-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.valorant-journey-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* Journey icon wrapper */
+.valorant-journey-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.valorant-journey-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: grayscale(0.7) brightness(0.5);
+  transition: var(--transition);
+}
+.valorant-journey-img.passed {
+  filter: grayscale(0) brightness(0.85);
+}
+.valorant-journey-img.current {
+  filter: grayscale(0) brightness(1);
+  filter: drop-shadow(0 0 8px var(--rank-color));
+  width: 44px;
+  height: 44px;
+  animation: floatSmall 3s ease-in-out infinite;
+}
+
+@keyframes floatSmall {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.valorant-journey-step.goal .valorant-journey-img {
+  filter: drop-shadow(0 0 10px rgba(255,70,85,0.7));
+  width: 44px;
+  height: 44px;
+}
+
+/* Fallback dot se icone nao carregou */
+.valorant-journey-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gray-500);
+  border: 2px solid var(--gray-400);
+}
+.valorant-journey-step.passed .valorant-journey-dot { background: var(--rank-color); border-color: var(--rank-color); }
+.valorant-journey-step.current .valorant-journey-dot { width: 18px; height: 18px; background: var(--rank-color); box-shadow: 0 0 12px var(--rank-color); }
+.valorant-journey-step.goal .valorant-journey-dot { background: #ff4655; box-shadow: 0 0 10px rgba(255,70,85,0.5); }
+
+.valorant-journey-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gray-500);
+  text-align: center;
+}
+.valorant-journey-step.passed .valorant-journey-label { color: var(--rank-color); opacity: 0.8; }
+.valorant-journey-step.current .valorant-journey-label { color: var(--rank-color); }
+.valorant-journey-step.goal .valorant-journey-label { color: #ff4655; }
+
+/* Track bar */
+.valorant-journey-track {
+  height: 2px;
+  background: var(--gray-600);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.valorant-journey-fill {
+  height: 100%;
+  background: linear-gradient(to right, #9ba4b4, #d4aa40, #ff4655);
+  border-radius: 100px;
+  transition: width 1.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.valorant-matches {}
+
+@media (max-width: 640px) {
+  .valorant-rank-card { padding: 20px; gap: 16px; }
+  .valorant-rank-name { font-size: 1.4rem; }
+  .valorant-rank-icon { width: 72px; height: 72px; }
+  .valorant-journey-icon { width: 30px; height: 30px; }
+  .valorant-journey-img { width: 28px; height: 28px; }
+  .valorant-journey-img.current { width: 32px; height: 32px; }
+  .valorant-journey-label { font-size: 0.5rem; }
+}
